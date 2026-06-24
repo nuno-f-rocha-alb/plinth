@@ -98,7 +98,8 @@ project Spoolwise print history per model. Companion to Spoolwise (`../printing_
 - DB: additive-migration startup runs idempotently on a fresh and a non-fresh schema.
 - Frontend: `npm run build` + `npm run lint` clean; SPA hits Flask via the Vite proxy in dev.
 - CodeRabbit clean on the diff (no Critical).
-- **Live verify (D1 still needs a real Bambu v2.06+ `.3mf` with gcode embedded):**
+- **Live verify** — D1 fixture available at repo root: `NUGOTH_11THED_2x4x4_A1.3mf` (20 MB Bambu A1 file,
+  gitignored). Use this for the parse-pass gate; if it lacks embedded gcode, fall back per D1 hard-limit.
   1. Upload a `.3mf` → it parses (plates, colors, time, grams, print settings), lists, previews.
   2. Re-upload → v2 created with v1 retained; both downloadable.
   3. Drop 3 files at once → 3 models created.

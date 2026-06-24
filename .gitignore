@@ -21,6 +21,8 @@ uploads/
 storage/
 *.3mf
 *.stl
+# Test fixtures used for parse-pass live-verify (kept locally, never committed)
+NUGOTH_11THED_2x4x4_A1.3mf
 
 # OS / editor
 .DS_Store

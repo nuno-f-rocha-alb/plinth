@@ -1,6 +1,10 @@
-from datetime import datetime
+from datetime import datetime, timezone
 
 from flask_sqlalchemy import SQLAlchemy
+
+
+def _utcnow() -> datetime:
+    return datetime.now(timezone.utc)
 
 db = SQLAlchemy()
 
@@ -16,8 +20,8 @@ class Model(db.Model):
     notes = db.Column(db.Text, nullable=True)
     thumbnail_path = db.Column(db.String(512), nullable=True)
     favorite = db.Column(db.Boolean, nullable=False, default=False, index=True)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
-    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
+    created_at = db.Column(db.DateTime, default=_utcnow, nullable=False)
+    updated_at = db.Column(db.DateTime, default=_utcnow, onupdate=_utcnow, nullable=False)
 
     versions = db.relationship("ModelVersion", backref="model", cascade="all, delete-orphan", order_by="ModelVersion.version_num")
     tags = db.relationship("ModelTag", backref="model", cascade="all, delete-orphan")
@@ -43,7 +47,7 @@ class ModelVersion(db.Model):
     infill_pct = db.Column(db.Float, nullable=True)
     support_used = db.Column(db.Boolean, nullable=True)
     nozzle_diameter_mm = db.Column(db.Float, nullable=True)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    created_at = db.Column(db.DateTime, default=_utcnow, nullable=False)
 
     plates = db.relationship("Plate", backref="version", cascade="all, delete-orphan", order_by="Plate.index")
 

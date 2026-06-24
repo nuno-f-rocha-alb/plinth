@@ -4,13 +4,14 @@ from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
 
-from .models import db
+from .api import api_bp
 from .migrations import run_additive_migrations
+from .models import db
 
 load_dotenv()
 
 
-def create_app() -> Flask:
+def create_app(test_config: dict | None = None) -> Flask:
     app = Flask(__name__)
 
     app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv(
@@ -25,6 +26,9 @@ def create_app() -> Flask:
     app.config["SPOOLWISE_SERVICE_TOKEN"] = os.getenv("SPOOLWISE_SERVICE_TOKEN", "")
     app.config["PLINTH_SERVICE_TOKEN"] = os.getenv("PLINTH_SERVICE_TOKEN", "")
 
+    if test_config:
+        app.config.update(test_config)
+
     # Dev-only CORS — Vite (:5173) hits Flask (:5001). Service-token routes are
     # protected by token check, not by origin.
     CORS(app, resources={r"/api/*": {"origins": ["http://127.0.0.1:5173", "http://localhost:5173"]}})
@@ -36,6 +40,8 @@ def create_app() -> Flask:
         run_additive_migrations(db)
 
     os.makedirs(app.config["STORAGE_DIR"], exist_ok=True)
+
+    app.register_blueprint(api_bp)
 
     @app.get("/api/health")
     def health():

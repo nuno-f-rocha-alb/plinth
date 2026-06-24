@@ -25,6 +25,20 @@ One `§N` per milestone/decision/fix. Root causes, not transcripts.
   embedded → manual entry + tell user to export the sliced plate. Recorded in `specs/plinth-core.md` (D1)
   and `docs/integration-spoolwise.md` (Parsing).
 
+### §4 — U1 catalog API landed (gate PASS, 1 iteration)
+- **What:** backend CRUD + upload-as-v1 to disk. 9 routes under `/api/models/*`. 12-test pytest suite
+  covering the 8 spec verify steps + edge cases (default-name-from-filename, unknown ext, empty name,
+  unknown PATCH fields, cross-model version 404, multi-version increment). Storage layout:
+  `STORAGE_DIR/models/{id}/v{n}_{sha[:8]}.{ext}`; SHA-256 computed-while-streaming in one pass.
+- **Gate:** `pytest` clean + `coderabbit review --agent`. Iter 1 surfaced 2 *minor* findings — tmp
+  `.uploading` cleanup on stream failure (real bug-class) and `datetime.utcnow` deprecation. Fixed both
+  (try/except in storage, `_utcnow` helper using `datetime.now(timezone.utc)`). Iter 2: **0 findings**.
+- **Root cause carried forward:** CodeRabbit CLI lives in WSL Debian, not native Windows. The /flow
+  gate runs as `wsl -d Debian -e bash -lc 'cd /mnt/c/... && coderabbit review --agent -t uncommitted'`.
+  Recorded so future units skip the "is it installed?" hunt.
+- **State:** committed on `feat/v1-scaffold`. Tests + reviews/u1-catalog-api.md in repo. Tasks 7-13
+  remain queued. Next: U2 — catalog UI (shadcn skeleton + list/detail + single-file upload).
+
 ### §3 — v1 spec firm + scaffold landed (on `feat/v1-scaffold`)
 - **Spec firm (Q1–Q11):** favorites only (no collections), multi-drop upload, deferred model-to-order
   one-click, "Open in Bambu Studio" = plain download (OS file-association), SHA-256 duplicate warning,
