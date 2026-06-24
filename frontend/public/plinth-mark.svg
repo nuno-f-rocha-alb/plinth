@@ -1,0 +1,12 @@
+<svg width="512" height="512" viewBox="0 0 512 512" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Plinth mark</title>
+  <desc>Transparent-background version: a faceted gold gem on a violet isometric pedestal, for navbars and favicons.</desc>
+  <polygon points="164,308 256,354 256,426 164,380" fill="#7B5BF2"/>
+  <polygon points="348,308 256,354 256,426 348,380" fill="#5832C6"/>
+  <polygon points="256,262 348,308 256,354 164,308" fill="#C3B2FF"/>
+  <polygon points="256,150 206,212 256,236" fill="#FFE3AC"/>
+  <polygon points="256,150 256,236 306,212" fill="#FFC24B"/>
+  <polygon points="206,212 256,236 256,300" fill="#FFA922"/>
+  <polygon points="256,236 306,212 256,300" fill="#E98E18"/>
+  <polygon points="256,150 206,212 256,236" fill="#FFFFFF" opacity="0.18"/>
+</svg>

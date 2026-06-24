@@ -29,15 +29,35 @@ transcript. Commit the journal alongside the related change.
 - Keep Spoolwise's local `.3mf` upload+parse working as a fallback for one-off prints not in the catalog.
 
 ## Dev stack (locked — mirror Spoolwise)
-Same shape as Spoolwise so the workflow + skills transfer 1:1:
+Same shape as Spoolwise so the workflow + skills transfer 1:1.
+
 - **Backend:** Flask JSON API + MariaDB via `docker compose`. Additive `ALTER TABLE` migrations applied at
-  app startup (no Flask-Migrate), exactly like Spoolwise's `_run_additive_migrations`.
-- **Frontend:** React + Vite SPA, **shadcn/ui + Tailwind**, dark-mode first. Vite dev server proxies
-  `/api` + file routes to Flask (use the `127.0.0.1` IPv4 literal, not `localhost`).
-- **File storage:** model files on disk to start (`storage/` / `uploads/`, gitignored); revisit S3-style
-  later only if needed.
-- Concrete ports / `docker-compose.yml` / seed script / dev-proxy config get written with the first build
-  and recorded here then.
+  app startup (`app/migrations.py:run_additive_migrations`), no Flask-Migrate — exactly like Spoolwise's
+  `_run_additive_migrations`.
+- **Frontend:** React + Vite SPA, **shadcn/ui + Tailwind v4**, dark-mode first (`<html class="dark">`).
+  Vite (`frontend/vite.config.ts`) proxies `/api`, `/files`, `/static` to Flask using the `127.0.0.1`
+  IPv4 literal (not `localhost`).
+- **File storage:** disk under `/data/storage` inside the container, mounted as the named volume
+  `storage` in `docker-compose.yml` so files survive container rebuilds. Local dev outside Docker uses
+  `STORAGE_DIR=./storage` (gitignored).
+- **Ports (non-clashing with Spoolwise on the same host):**
+  | Service | Host | Container |
+  |---|---|---|
+  | Plinth Flask | `5001` | `5001` |
+  | Plinth MariaDB | `3308` | `3306` |
+  | Plinth Vite (dev only) | `5173` | — |
+  | (Spoolwise Flask) | `5000` | — |
+  | (Spoolwise MariaDB) | `3307` | — |
+- **Run it:**
+  ```
+  cp .env.example .env             # then edit PLINTH_SERVICE_TOKEN etc.
+  docker compose up --build        # backend + DB
+  cd frontend && npm install && npm run dev   # SPA at http://127.0.0.1:5173
+  ```
+- **Seed:** `scripts/seed_dev.py` (added with the first feature that needs sample data — empty for now).
+- **Env vars** (see `.env.example`): `DATABASE_URL`, `STORAGE_DIR`, `MAX_UPLOAD_MB`,
+  `SPOOLWISE_FILAMENTS_URL`, `SPOOLWISE_USAGE_URL`, `SPOOLWISE_SERVICE_TOKEN`, `PLINTH_SERVICE_TOKEN`.
+  Spoolwise URLs left empty → filament-match + history panels hide gracefully (soft dependency).
 
 ## Design system (locked)
 Brand and palette live in `brand/` — **violet primary + gold accent on a deep-indigo field**, all pulled

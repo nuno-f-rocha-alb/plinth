@@ -25,6 +25,26 @@ One `§N` per milestone/decision/fix. Root causes, not transcripts.
   embedded → manual entry + tell user to export the sliced plate. Recorded in `specs/plinth-core.md` (D1)
   and `docs/integration-spoolwise.md` (Parsing).
 
+### §3 — v1 spec firm + scaffold landed (on `feat/v1-scaffold`)
+- **Spec firm (Q1–Q11):** favorites only (no collections), multi-drop upload, deferred model-to-order
+  one-click, "Open in Bambu Studio" = plain download (OS file-association), SHA-256 duplicate warning,
+  free-text license + author, single-user (no auth/owner_id), disk storage in a docker-compose named
+  volume, auto-extracted print settings (layer/infill/supports/nozzle) from the same parse pass that
+  reads time+grams, filament-stock match against Spoolwise gated by `SPOOLWISE_FILAMENTS_URL`,
+  `POST /api/models/from-url` in v1 (MakerWorld scraper) with the browser extension deferred as a thin
+  client over it. Full lock table in `specs/plinth-core.md` D2.
+- **Scaffold:** backend (`app/__init__.py`, `app/models.py`, `app/migrations.py`, `run.py`,
+  `requirements.txt`, `Dockerfile`, `docker-compose.yml`, `.env.example`) + frontend (Vite + React +
+  TS + Tailwind v4 + shadcn config, dark-first theme seeded from `brand/palette.md`). Ports chosen to
+  not clash with Spoolwise on the same host: Flask `5001`, MariaDB `3308`, Vite dev `5173`.
+- **Root cause for the branch pivot:** I started scaffolding directly on `master` without invoking
+  `/flow` and without creating a feature branch. User caught it. Recovery: doc baseline committed on
+  `master` (gate-exempt — doc-only); all code/infra moved to `feat/v1-scaffold` for the CodeRabbit
+  gate before merge. Standing rule reinforced: **any code/infra session opens with a feature branch
+  before the first edit**, /flow invocation or not.
+- **State:** scaffold is on `feat/v1-scaffold`, uncommitted, awaiting CodeRabbit gate. Next: gate →
+  commit on branch → `/flow` the first feature unit (catalog: create / list / upload v1, no parse yet).
+
 ### §1 — Stack locked + brand
 - **Stack:** locked to mirror Spoolwise — Flask JSON API + MariaDB (startup `ALTER TABLE` migrations) +
   React/Vite SPA (shadcn/ui + Tailwind, dark-first), disk file storage to start. So the journal/flow/

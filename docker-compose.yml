@@ -1,0 +1,44 @@
+services:
+  db:
+    image: mariadb:11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: plinth
+      MARIADB_USER: ${MARIADB_USER}
+      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+    # 3308 host → 3306 in-container. Spoolwise uses 3307; pick a non-clashing port.
+    ports:
+      - "3308:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      FLASK_DEBUG: "0"
+      STORAGE_DIR: /data/storage
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-256}
+      SPOOLWISE_FILAMENTS_URL: ${SPOOLWISE_FILAMENTS_URL:-}
+      SPOOLWISE_USAGE_URL: ${SPOOLWISE_USAGE_URL:-}
+      SPOOLWISE_SERVICE_TOKEN: ${SPOOLWISE_SERVICE_TOKEN:-}
+      PLINTH_SERVICE_TOKEN: ${PLINTH_SERVICE_TOKEN:-}
+    # Flask on 5001 (Spoolwise occupies 5000 on the same host).
+    ports:
+      - "5001:5001"
+    volumes:
+      - storage:/data/storage
+
+volumes:
+  db_data:
+  storage:

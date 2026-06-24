@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  Plinth design system — seed from brand/palette.md.
+  Violet primary (#6E4BFF) · gold accent (#FFB23E) · deep-indigo dark field.
+  Dark-first; light kept usable but the app boots with `.dark` on <html>.
+*/
+:root {
+  --radius: 0.75rem;
+
+  --background: hsl(250 40% 99%);
+  --foreground: hsl(257 45% 12%);
+
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(257 45% 12%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(257 45% 12%);
+
+  --primary: hsl(252 100% 65%);
+  --primary-foreground: hsl(0 0% 100%);
+
+  --secondary: hsl(253 100% 96%);
+  --secondary-foreground: hsl(255 45% 25%);
+
+  --muted: hsl(250 30% 95%);
+  --muted-foreground: hsl(255 12% 45%);
+
+  --accent: hsl(36 100% 62%);
+  --accent-foreground: hsl(30 70% 18%);
+
+  --destructive: hsl(0 72% 51%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(252 30% 90%);
+  --input: hsl(252 30% 90%);
+  --ring: hsl(252 100% 65%);
+}
+
+.dark {
+  --background: hsl(257 35% 9%);
+  --foreground: hsl(250 40% 96%);
+
+  --card: hsl(257 30% 13%);
+  --card-foreground: hsl(250 40% 96%);
+  --popover: hsl(257 30% 13%);
+  --popover-foreground: hsl(250 40% 96%);
+
+  --primary: hsl(252 100% 70%);
+  --primary-foreground: hsl(257 45% 12%);
+
+  --secondary: hsl(255 30% 20%);
+  --secondary-foreground: hsl(250 40% 92%);
+
+  --muted: hsl(255 25% 18%);
+  --muted-foreground: hsl(250 18% 65%);
+
+  --accent: hsl(36 100% 62%);
+  --accent-foreground: hsl(30 70% 14%);
+
+  --destructive: hsl(0 72% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+
+  --border: hsl(255 25% 22%);
+  --input: hsl(255 25% 22%);
+  --ring: hsl(252 100% 70%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}

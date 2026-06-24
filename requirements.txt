@@ -1,0 +1,9 @@
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Cors==6.0.5
+SQLAlchemy==2.0.35
+PyMySQL==1.1.1
+cryptography==43.0.1
+python-dotenv==1.0.1
+requests==2.32.3
+beautifulsoup4==4.12.3
