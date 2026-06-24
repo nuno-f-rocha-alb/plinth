@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / Vite
+node_modules/
+dist/
+*.local
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+
+# Uploaded model files / storage (do not commit binaries)
+uploads/
+storage/
+*.3mf
+*.stl
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Claude Code (local only)
+.claude/
+
+# Graphify outputs
+graphify-out/
+app/graphify-out/
+
+# Built SPA — produced inside the Docker build (multi-stage), never committed
+app/spa/
